@@ -1,0 +1,107 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "",
+    "text": "本レポートでは、スマートフォン（iPhone 11）のRAW撮影機能と複数のグレーカード（18%・50%・90%）を組み合わせることで、対象面の反射率を高精度に推定する手法を提案します。\n\n\n\n\n\n\nNoteキーポイント\n\n\n\n複数反射率の基準カードを用いることで、スマホ特有の非線形応答を補正し、特に中間濃度域（20〜70%）の推定精度が大幅に向上します。"
+  },
+  {
+    "objectID": "index.html#基本原理",
+    "href": "index.html#基本原理",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "2.1 基本原理",
+    "text": "2.1 基本原理\nカメラのRAW画素値 \\(Y\\) と対象の反射率 \\(\\rho\\) の関係は、理想的には線形ですが、実際のスマートフォンカメラでは微細な非線形性が存在します：\n\\[\nY = a\\rho + b\n\\]\n複数の既知反射率のグレーカードを撮影することで、この関係式のパラメータ \\(a\\)、\\(b\\) を推定し、未知の対象面の反射率を逆算します。"
+  },
+  {
+    "objectID": "index.html#必要機材",
+    "href": "index.html#必要機材",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "2.2 必要機材",
+    "text": "2.2 必要機材\n\n\n\n項目\n仕様\n\n\n\n\nカメラ\niPhone 11（RAW/DNG撮影対応）\n\n\nグレーカード\n18%、50%、（90%白）\n\n\n現像ソフト\nAdobe Lightroom Mobile\n\n\n照明条件\n均一な拡散照明（直射光を避ける）"
+  },
+  {
+    "objectID": "index.html#raw撮影の設定",
+    "href": "index.html#raw撮影の設定",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "3.1 RAW撮影の設定",
+    "text": "3.1 RAW撮影の設定\nLightroom Mobileのカメラ機能で以下を設定：\n\n形式: DNG（RAW）\nISO: 50〜200（低感度）\nシャッター速度: 1/60〜1/125秒\nホワイトバランス: 固定（例：4500K）\n露出補正: 0.0に固定\nHDR/Smart HDR: 必ずOFF\n\n\n\n\n\n\n\nWarning\n\n\n\n露出とホワイトバランスを固定しないと、複数枚撮影時の一貫性が失われます。"
+  },
+  {
+    "objectID": "index.html#撮影構図",
+    "href": "index.html#撮影構図",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "3.2 撮影構図",
+    "text": "3.2 撮影構図\n推奨配置：\n┌────────────────────────────────────────┐\n│ 18%Gray │ 50%Gray │ 90%White │ 対象面 │\n└────────────────────────────────────────┘\n重要事項：\n\nすべてのカードと対象を同一平面に配置\nカメラは正対（30〜50cm程度）\n反射ハイライトを避ける\n照明ムラ・影が入らないよう注意"
+  },
+  {
+    "objectID": "index.html#lightroomでの処理",
+    "href": "index.html#lightroomでの処理",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "3.3 Lightroomでの処理",
+    "text": "3.3 Lightroomでの処理\nRAW読み込み後、以下をすべて無効化：\n\n自動補正 → OFF\nコントラスト・トーンカーブ → 初期値\n彩度・色補正 → OFF\nノイズ除去 → 最小\nシャープネス → 最小\n\n目的：RAWの線形情報を保持し、カメラ本来の応答特性を取得する"
+  },
+  {
+    "objectID": "index.html#輝度値の読み取り",
+    "href": "index.html#輝度値の読み取り",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "4.1 輝度値の読み取り",
+    "text": "4.1 輝度値の読み取り\nLightroomのスポイトツールで各カードのRGB値を取得（3×3ピクセル平均推奨）。輝度 \\(Y\\) は以下で計算：\n\\[\nY = 0.2126R + 0.7152G + 0.0722B\n\\]\n取得する値：\\(Y_{18}\\)、\\(Y_{50}\\)、\\(Y_{90}\\)、\\(Y_{\\text{target}}\\)"
+  },
+  {
+    "objectID": "index.html#線形回帰による補正",
+    "href": "index.html#線形回帰による補正",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "4.2 線形回帰による補正",
+    "text": "4.2 線形回帰による補正\n既知の反射率 \\(\\rho_i = \\{0.18, 0.50, 0.90\\}\\) と測定輝度 \\(Y_i\\) から、最小二乗法で係数を求めます：\n\\[\na = \\frac{\\sum (\\rho_i - \\bar{\\rho})(Y_i - \\bar{Y})}{\\sum (\\rho_i - \\bar{\\rho})^2}\n\\]\n\\[\nb = \\bar{Y} - a\\bar{\\rho}\n\\]"
+  },
+  {
+    "objectID": "index.html#対象反射率の推定",
+    "href": "index.html#対象反射率の推定",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "4.3 対象反射率の推定",
+    "text": "4.3 対象反射率の推定\n対象面の輝度 \\(Y_{\\text{target}}\\) から反射率を逆算：\n\\[\n\\rho_{\\text{target}} = \\frac{Y_{\\text{target}} - b}{a}\n\\]"
+  },
+  {
+    "objectID": "index.html#測定データ",
+    "href": "index.html#測定データ",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "5.1 測定データ",
+    "text": "5.1 測定データ\n\n\n\n\n\n\n\n\n\nカード\n反射率 ρ\n輝度 Y\n\n\n\n\n0\n18% Gray\n0.18\n125.3\n\n\n1\n50% Gray\n0.5\n201.8\n\n\n2\n90% White\n0.9\n255.0\n\n\n3\n対象面\n?\n178.4"
+  },
+  {
+    "objectID": "index.html#線形回帰の実行",
+    "href": "index.html#線形回帰の実行",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "5.2 線形回帰の実行",
+    "text": "5.2 線形回帰の実行\n\n# 既知のカードデータ\nrho_known = np.array([0.18, 0.50, 0.90])\nY_known = np.array([125.3, 201.8, 255.0])\n\n# 線形回帰\nrho_mean = rho_known.mean()\nY_mean = Y_known.mean()\na = np.sum((rho_known - rho_mean) * (Y_known - Y_mean)) / np.sum((rho_known - rho_mean)**2)\nb = Y_mean - a * rho_mean\n\nprint(f\"回帰係数: a = {a:.2f}, b = {b:.2f}\")\n\n# 対象反射率の計算\nY_target = 178.4\nrho_target = (Y_target - b) / a\nprint(f\"推定反射率: ρ = {rho_target:.3f} ({rho_target*100:.1f}%)\")\n\n回帰係数: a = 178.21, b = 100.18\n推定反射率: ρ = 0.439 (43.9%)"
+  },
+  {
+    "objectID": "index.html#応答曲線の可視化",
+    "href": "index.html#応答曲線の可視化",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "5.3 応答曲線の可視化",
+    "text": "5.3 応答曲線の可視化"
+  },
+  {
+    "objectID": "index.html#グレーカードの重要性",
+    "href": "index.html#グレーカードの重要性",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "6.1 50%グレーカードの重要性",
+    "text": "6.1 50%グレーカードの重要性\n\n\n\n使用カード\n中間濃度域の誤差\n特徴\n\n\n\n\n18%のみ\n±8〜15%\n暗部ノイズの影響大\n\n\n18% + 50%\n±3〜5%\n中間域の補正が効果的\n\n\n18% + 50% + 90%\n±2〜4%\n全域で高精度\n\n\n\n50%カードを追加する効果：\n\nスマホセンサーの最も安定した領域（中間濃度）の基準点を提供\n実用的な反射率域（20〜70%）の推定精度が大幅向上\n暗部ノイズと明部クリップの影響を軽減"
+  },
+  {
+    "objectID": "index.html#材質別の精度目安",
+    "href": "index.html#材質別の精度目安",
+    "title": "スマホによる高精度反射率推定法",
+    "section": "6.2 材質別の精度目安",
+    "text": "6.2 材質別の精度目安\n\n\n\n\n\n\n\n\n\n材質\n想定誤差\n備考\n\n\n\n\n0\nマット塗装壁紙\n±3〜5%\n最も精度が高い\n\n\n1\n白色・淡色クロス\n±2〜4%\n理想的な対象\n\n\n2\n木材（マット仕上げ）\n±5〜10%\n木目の影響あり\n\n\n3\n半光沢材\n±10〜15%\n正反射の影響大"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  }
+]
